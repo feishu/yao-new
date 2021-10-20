@@ -27,11 +27,22 @@ func LoadFrom(dir string, prefix string) {
 	}
 
 	share.Walk(dir, ".json", func(root, filename string) {
-		name := share.SpecName(root, filename)
+		name := prefix + share.SpecName(root, filename)
 		content := share.ReadFile(filename)
 		_, err := LoadChart(content, name)
 		if err != nil {
 			exception.New("%s 图表格式错误", 400, name).Ctx(filename).Throw()
+		}
+	})
+
+	// Load Script
+	share.Walk(dir, ".js", func(root, filename string) {
+		name := prefix + share.SpecName(root, filename)
+		chart := Select(name)
+		if chart != nil {
+			script := share.ScriptName(filename)
+			content := share.ReadFile(filename)
+			chart.LoadScript(string(content), script)
 		}
 	})
 }
