@@ -22,7 +22,6 @@
     "select": { "guard": "-" },
     "search": {
       "process": "models.service.Paginate",
-      "guard": "-",
       "default": [null, null, 15]
     },
     "find": {
