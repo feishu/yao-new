@@ -18,7 +18,7 @@ func LoadFrom(dir string, prefix string) {
 		return
 	}
 
-	share.Walk(dir, ".json", func(root, filename string) {
+	share.Walk(dir, ".http.json", func(root, filename string) {
 		name := prefix + share.SpecName(root, filename)
 		content := share.ReadFile(filename)
 		gou.LoadAPI(string(content), name)
