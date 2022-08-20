@@ -11,6 +11,19 @@ func (chart *Chart) Lang(trans func(widget string, inst string, value *string) b
 	trans(widget, inst, &chart.Page.Primary)
 	transMap(widget, inst, chart.Page.Layout, trans)
 	chart.Output = transAny(widget, inst, chart.Output, trans)
+
+	// Filters
+	for name, filter := range chart.Filters {
+		new := name
+		trans(widget, inst, &new)
+		trans(widget, inst, &filter.Label)
+		delete(chart.Filters, name)
+
+		// Props
+		transMap(widget, inst, filter.Input.Props, trans)
+		chart.Filters[new] = filter
+	}
+
 }
 
 func transAny(widget string, inst string, input interface{}, trans func(widget string, inst string, value *string) bool) interface{} {
