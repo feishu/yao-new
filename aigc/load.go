@@ -2,6 +2,7 @@ package aigc
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/yaoapp/gou/application"
 	"github.com/yaoapp/yao/config"
@@ -11,15 +12,30 @@ import (
 // Load load AIGC
 func Load(cfg config.Config) error {
 	exts := []string{"*.ai.yml", "*.ai.yaml"}
-	return application.App.Walk("aigcs", func(root, file string, isdir bool) error {
+	messages := []string{}
+	err := application.App.Walk("aigcs", func(root, file string, isdir bool) error {
 		if isdir {
 			return nil
 		}
 
 		id := share.ID(root, file)
 		_, err := LoadFile(file, id)
-		return err
+		if err != nil {
+			messages = append(messages, err.Error())
+		}
+
+		return nil
 	}, exts...)
+
+	if err != nil {
+		return err
+	}
+
+	if len(messages) > 0 {
+		return fmt.Errorf("%s", strings.Join(messages, ";\n"))
+	}
+
+	return nil
 }
 
 // LoadFile load AIGC by file
