@@ -49,4 +49,4 @@ share/const.goe
 openapi/*.md
 coverage.html
 
-.travis.yml
+bak/*
